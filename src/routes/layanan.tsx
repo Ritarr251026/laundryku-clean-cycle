@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Calculator, Clock } from "lucide-react";
 import { useState } from "react";
 
+import bannerAsset from "@/assets/laundry-setrika.jpg.asset.json";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { IkonLayananView } from "@/components/status";
 import { Button } from "@/components/ui/button";
@@ -52,13 +53,23 @@ function HalamanLayanan() {
       <SiteHeader />
       <main className="flex-1">
         <section className="bg-sky-fade">
-          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-            <p className="text-sm font-bold text-ring">Layanan & harga</p>
-            <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">Daftar Layanan Laundry</h1>
-            <p className="mt-3 max-w-2xl text-muted-foreground">
-              Semua harga dihitung per kilogram. Pilih layanan yang paling sesuai, lalu buat pesanan
-              Anda secara online.
-            </p>
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 md:grid-cols-[minmax(0,1fr)_24rem]">
+            <div>
+              <p className="text-sm font-bold text-ring">Layanan & harga</p>
+              <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">Daftar Layanan Laundry</h1>
+              <p className="mt-3 max-w-2xl text-muted-foreground">
+                Semua harga dihitung per kilogram. Pilih layanan yang paling sesuai, lalu buat
+                pesanan Anda secara online.
+              </p>
+            </div>
+            <img
+              src={bannerAsset.url}
+              alt="Kemeja biru muda disetrika uap dengan deretan kemeja rapi di gantungan"
+              width={1472}
+              height={1104}
+              fetchPriority="high"
+              className="aspect-16/9 w-full rounded-2xl object-cover shadow-lift md:aspect-4/3"
+            />
           </div>
         </section>
 

@@ -11,7 +11,11 @@ import {
   Truck,
 } from "lucide-react";
 
-import heroAsset from "@/assets/hero-laundry.png.asset.json";
+import heroAsset from "@/assets/laundry-hero.jpg.asset.json";
+import lipatAsset from "@/assets/laundry-lipat.jpg.asset.json";
+import mesinAsset from "@/assets/laundry-mesin.jpg.asset.json";
+import serahAsset from "@/assets/laundry-serah.jpg.asset.json";
+import setrikaAsset from "@/assets/laundry-setrika.jpg.asset.json";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { IkonLayananView, ProgressPesanan } from "@/components/status";
 import { Button } from "@/components/ui/button";
@@ -44,6 +48,33 @@ const LANGKAH = [
   { ikon: Truck, judul: "Antar cucian", teks: "Bawa cucian ke outlet kami dan tunjukkan nomor pesanan Anda." },
   { ikon: Smartphone, judul: "Pantau status", teks: "Lihat perkembangan cucian dari Menunggu hingga Siap Diambil." },
   { ikon: PackageCheck, judul: "Ambil & selesai", teks: "Cucian bersih, wangi, dan rapi siap Anda bawa pulang." },
+];
+
+const GALERI = [
+  {
+    src: mesinAsset.url,
+    alt: "Pakaian biru dan putih berputar di dalam mesin cuci berbusa",
+    judul: "Dicuci dengan mesin modern",
+    teks: "Deterjen lembut dan air bersih untuk setiap muatan.",
+  },
+  {
+    src: setrikaAsset.url,
+    alt: "Kemeja biru muda sedang disetrika dengan setrika uap",
+    judul: "Disetrika uap sampai licin",
+    teks: "Kemeja dan pakaian kerja rapi tanpa kusut.",
+  },
+  {
+    src: lipatAsset.url,
+    alt: "Petugas melipat kemeja bersih dengan rapi di atas meja",
+    judul: "Dilipat rapi satu per satu",
+    teks: "Setiap pakaian dilipat dan dikemas dengan teliti.",
+  },
+  {
+    src: serahAsset.url,
+    alt: "Petugas laundry menyerahkan bungkusan pakaian bersih kepada pelanggan",
+    judul: "Siap diambil tepat waktu",
+    teks: "Pelayanan ramah saat Anda mengambil cucian.",
+  },
 ];
 
 const KEUNGGULAN = [
@@ -105,11 +136,11 @@ function Beranda() {
             <div className="relative">
               <img
                 src={heroAsset.url}
-                alt="Ilustrasi mesin cuci, tumpukan pakaian terlipat, dan keranjang laundry"
-                width={1536}
-                height={1024}
+                alt="Outlet laundry modern dengan deretan mesin cuci dan tumpukan pakaian bersih terlipat rapi"
+                width={1472}
+                height={1104}
                 fetchPriority="high"
-                className="w-full rounded-3xl shadow-lift ring-1 ring-primary-foreground/20"
+                className="aspect-4/3 w-full rounded-3xl object-cover shadow-lift ring-1 ring-primary-foreground/20"
               />
               <div className="absolute -bottom-5 left-4 right-4 rounded-2xl bg-card p-4 text-card-foreground shadow-lift sm:left-auto sm:right-4 sm:w-[26rem]">
                 <p className="mb-3 text-xs font-semibold text-muted-foreground">Contoh pelacakan pesanan</p>
@@ -133,6 +164,32 @@ function Beranda() {
                   <p className="mt-1 text-sm text-muted-foreground">{k.teks}</p>
                 </div>
               </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Galeri */}
+        <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
+          <p className="text-sm font-bold text-ring">Di balik layanan kami</p>
+          <h2 className="mt-1 text-3xl font-extrabold">Cucian Anda ditangani sepenuh hati</h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {GALERI.map((g) => (
+              <figure key={g.judul} className="group overflow-hidden rounded-2xl border bg-card shadow-soft">
+                <div className="aspect-4/3 overflow-hidden">
+                  <img
+                    src={g.src}
+                    alt={g.alt}
+                    width={1472}
+                    height={1104}
+                    loading="lazy"
+                    className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <figcaption className="p-4">
+                  <p className="font-bold">{g.judul}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{g.teks}</p>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </section>

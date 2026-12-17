@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 
-import heroAsset from "@/assets/hero-laundry.png.asset.json";
+import heroAsset from "@/assets/laundry-serah.jpg.asset.json";
 import { Logo } from "@/components/brand";
 
 export function AuthShell({ children }: { children: ReactNode }) {
@@ -19,10 +19,10 @@ export function AuthShell({ children }: { children: ReactNode }) {
       <div className="relative hidden overflow-hidden bg-hero p-12 text-primary-foreground lg:flex lg:flex-col lg:justify-center">
         <img
           src={heroAsset.url}
-          alt="Ilustrasi mesin cuci dan pakaian bersih"
-          width={1536}
-          height={1024}
-          className="w-full max-w-lg rounded-3xl shadow-lift ring-1 ring-primary-foreground/20"
+          alt="Petugas laundry menyerahkan pakaian bersih kepada pelanggan"
+          width={1472}
+          height={1104}
+          className="aspect-4/3 w-full max-w-lg object-cover rounded-3xl shadow-lift ring-1 ring-primary-foreground/20"
         />
         <h2 className="mt-10 max-w-md text-3xl font-extrabold leading-tight">
           Kelola dan pantau laundry dalam satu tempat.
