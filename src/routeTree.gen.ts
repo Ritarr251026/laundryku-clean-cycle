@@ -10,33 +10,194 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ClientRouteImport } from './routes/client'
+import { Route as DaftarRouteImport } from './routes/daftar'
+import { Route as LayananRouteImport } from './routes/layanan'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminLaporanRouteImport } from './routes/admin.laporan'
+import { Route as AdminLayananRouteImport } from './routes/admin.layanan'
+import { Route as AdminPelangganRouteImport } from './routes/admin.pelanggan'
+import { Route as AdminPesananRouteImport } from './routes/admin.pesanan'
+import { Route as ClientIndexRouteImport } from './routes/client.index'
+import { Route as ClientPesanRouteImport } from './routes/client.pesan'
+import { Route as ClientRiwayatRouteImport } from './routes/client.riwayat'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientRoute = ClientRouteImport.update({
+  id: '/client',
+  path: '/client',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DaftarRoute = DaftarRouteImport.update({
+  id: '/daftar',
+  path: '/daftar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LayananRoute = LayananRouteImport.update({
+  id: '/layanan',
+  path: '/layanan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLaporanRoute = AdminLaporanRouteImport.update({
+  id: '/laporan',
+  path: '/laporan',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLayananRoute = AdminLayananRouteImport.update({
+  id: '/layanan',
+  path: '/layanan',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPelangganRoute = AdminPelangganRouteImport.update({
+  id: '/pelanggan',
+  path: '/pelanggan',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPesananRoute = AdminPesananRouteImport.update({
+  id: '/pesanan',
+  path: '/pesanan',
+  getParentRoute: () => AdminRoute,
+} as any)
+const ClientIndexRoute = ClientIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientPesanRoute = ClientPesanRouteImport.update({
+  id: '/pesan',
+  path: '/pesan',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientRiwayatRoute = ClientRiwayatRouteImport.update({
+  id: '/riwayat',
+  path: '/riwayat',
+  getParentRoute: () => ClientRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/client': typeof ClientRouteWithChildren
+  '/daftar': typeof DaftarRoute
+  '/layanan': typeof LayananRoute
+  '/login': typeof LoginRoute
+  '/admin/laporan': typeof AdminLaporanRoute
+  '/admin/layanan': typeof AdminLayananRoute
+  '/admin/pelanggan': typeof AdminPelangganRoute
+  '/admin/pesanan': typeof AdminPesananRoute
+  '/client/pesan': typeof ClientPesanRoute
+  '/client/riwayat': typeof ClientRiwayatRoute
+  '/admin/': typeof AdminIndexRoute
+  '/client/': typeof ClientIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/daftar': typeof DaftarRoute
+  '/layanan': typeof LayananRoute
+  '/login': typeof LoginRoute
+  '/admin/laporan': typeof AdminLaporanRoute
+  '/admin/layanan': typeof AdminLayananRoute
+  '/admin/pelanggan': typeof AdminPelangganRoute
+  '/admin/pesanan': typeof AdminPesananRoute
+  '/client/pesan': typeof ClientPesanRoute
+  '/client/riwayat': typeof ClientRiwayatRoute
+  '/admin': typeof AdminIndexRoute
+  '/client': typeof ClientIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/client': typeof ClientRouteWithChildren
+  '/daftar': typeof DaftarRoute
+  '/layanan': typeof LayananRoute
+  '/login': typeof LoginRoute
+  '/admin/laporan': typeof AdminLaporanRoute
+  '/admin/layanan': typeof AdminLayananRoute
+  '/admin/pelanggan': typeof AdminPelangganRoute
+  '/admin/pesanan': typeof AdminPesananRoute
+  '/client/pesan': typeof ClientPesanRoute
+  '/client/riwayat': typeof ClientRiwayatRoute
+  '/admin/': typeof AdminIndexRoute
+  '/client/': typeof ClientIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/client'
+    | '/daftar'
+    | '/layanan'
+    | '/login'
+    | '/admin/laporan'
+    | '/admin/layanan'
+    | '/admin/pelanggan'
+    | '/admin/pesanan'
+    | '/client/pesan'
+    | '/client/riwayat'
+    | '/admin/'
+    | '/client/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/daftar'
+    | '/layanan'
+    | '/login'
+    | '/admin/laporan'
+    | '/admin/layanan'
+    | '/admin/pelanggan'
+    | '/admin/pesanan'
+    | '/client/pesan'
+    | '/client/riwayat'
+    | '/admin'
+    | '/client'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/client'
+    | '/daftar'
+    | '/layanan'
+    | '/login'
+    | '/admin/laporan'
+    | '/admin/layanan'
+    | '/admin/pelanggan'
+    | '/admin/pesanan'
+    | '/client/pesan'
+    | '/client/riwayat'
+    | '/admin/'
+    | '/client/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  ClientRoute: typeof ClientRouteWithChildren
+  DaftarRoute: typeof DaftarRoute
+  LayananRoute: typeof LayananRoute
+  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +209,140 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/client': {
+      id: '/client'
+      path: '/client'
+      fullPath: '/client'
+      preLoaderRoute: typeof ClientRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/daftar': {
+      id: '/daftar'
+      path: '/daftar'
+      fullPath: '/daftar'
+      preLoaderRoute: typeof DaftarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/layanan': {
+      id: '/layanan'
+      path: '/layanan'
+      fullPath: '/layanan'
+      preLoaderRoute: typeof LayananRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/laporan': {
+      id: '/admin/laporan'
+      path: '/laporan'
+      fullPath: '/admin/laporan'
+      preLoaderRoute: typeof AdminLaporanRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/layanan': {
+      id: '/admin/layanan'
+      path: '/layanan'
+      fullPath: '/admin/layanan'
+      preLoaderRoute: typeof AdminLayananRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/pelanggan': {
+      id: '/admin/pelanggan'
+      path: '/pelanggan'
+      fullPath: '/admin/pelanggan'
+      preLoaderRoute: typeof AdminPelangganRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/pesanan': {
+      id: '/admin/pesanan'
+      path: '/pesanan'
+      fullPath: '/admin/pesanan'
+      preLoaderRoute: typeof AdminPesananRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/client/': {
+      id: '/client/'
+      path: '/'
+      fullPath: '/client/'
+      preLoaderRoute: typeof ClientIndexRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/pesan': {
+      id: '/client/pesan'
+      path: '/pesan'
+      fullPath: '/client/pesan'
+      preLoaderRoute: typeof ClientPesanRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/riwayat': {
+      id: '/client/riwayat'
+      path: '/riwayat'
+      fullPath: '/client/riwayat'
+      preLoaderRoute: typeof ClientRiwayatRouteImport
+      parentRoute: typeof ClientRoute
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminLaporanRoute: typeof AdminLaporanRoute
+  AdminLayananRoute: typeof AdminLayananRoute
+  AdminPelangganRoute: typeof AdminPelangganRoute
+  AdminPesananRoute: typeof AdminPesananRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminLaporanRoute: AdminLaporanRoute,
+  AdminLayananRoute: AdminLayananRoute,
+  AdminPelangganRoute: AdminPelangganRoute,
+  AdminPesananRoute: AdminPesananRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface ClientRouteChildren {
+  ClientPesanRoute: typeof ClientPesanRoute
+  ClientRiwayatRoute: typeof ClientRiwayatRoute
+  ClientIndexRoute: typeof ClientIndexRoute
+}
+
+const ClientRouteChildren: ClientRouteChildren = {
+  ClientPesanRoute: ClientPesanRoute,
+  ClientRiwayatRoute: ClientRiwayatRoute,
+  ClientIndexRoute: ClientIndexRoute,
+}
+
+const ClientRouteWithChildren =
+  ClientRoute._addFileChildren(ClientRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
+  ClientRoute: ClientRouteWithChildren,
+  DaftarRoute: DaftarRoute,
+  LayananRoute: LayananRoute,
+  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

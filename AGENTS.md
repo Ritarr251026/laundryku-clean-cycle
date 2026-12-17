@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Data lives in a browser mock store (`src/lib/store.tsx`, localStorage + sessionStorage session), not a backend: the user asked for a demo that runs without one. Domain types, pricing rules and seed data stay in `src/lib/laundry.ts`.
+- Role access is enforced client-side by `HanyaPeran` in the `/admin` and `/client` layout routes; new protected pages go under those layouts.
+- UI copy is Indonesian.
